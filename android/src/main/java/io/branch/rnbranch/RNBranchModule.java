@@ -228,6 +228,7 @@ public class RNBranchModule extends ReactContextBaseJavaModule {
      */
     public static void onNewIntent(@Nonnull Intent intent) {
         Log.d(REACT_CLASS,"onNewIntent " + intent);
+        if (mActivity == null) return;
         mActivity.setIntent(intent);
         mNewIntent = true;
         reInitSession(mActivity);
